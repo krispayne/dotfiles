@@ -15,6 +15,9 @@ else
   export LS_COLORS="di=34:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43"
 fi
 
+###############
+# Completions #
+############### 
 zstyle ':completion:*' menu select
 
 # Highlight the current autocomplete option
@@ -23,6 +26,9 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # Allow for autocomplete to be case insensitive
 zstyle ':completion:*' matcher-list '' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' \
   '+l:|?=** r:|?=**'
+
+# Docker completions
+FPATH="$HOME/.docker/completions:$FPATH"
 
 # Initialize the autocompletion
 autoload -Uz compinit && compinit -i
@@ -52,4 +58,10 @@ setopt HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY
 setopt APPEND_HISTORY
 setopt SHARE_HISTORY
+
+export OLLAMA_MLX=1
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/kris/.lmstudio/bin"
+# End of LM Studio CLI section
 

@@ -28,3 +28,8 @@ style = {shape = "Block", blinking = "Always"}
 hyperlinks = false
 regex = "(https://|http://)"
 command = "open"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
