@@ -4,8 +4,15 @@ bindkey "\e[3~" delete-char
 
 PROMPT='[%F{cyan}%n@%m%f %F{magenta}%1~%f]%# '
 
+HOSTNAME=$(hostname)
+# Always use the stable symlink for SSH agent
+if [ -S "$HOME/.ssh/ssh_auth_sock.$HOSTNAME" ]; then
+    export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock.$HOSTNAME"
+fi
+
 if [[ $(uname) == "Darwin" ]]; then
   export PATH="/opt/homebrew/bin:$PATH"
+  export TERM="xterm-256color"
 # Color `ls`
   alias ls="ls -G"
   export LSCOLORS=ExFxCxDxBxegedabagacad
@@ -37,7 +44,6 @@ setopt interactivecomments
 
 # PATH and other exports
 export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.332.b09-2.el8_6.x86_64/jre"
-export BREW_PATH="/opt/homebrew/sbin"
 export PYTHON_HOME="$HOME/Library/Python/3.10"
 export PATH="$HOME/.local/bin:$HOME/vgithub/vdevtools/bin:$PYTHON_HOME/bin:$BREW_PATH:$PATH"
 export LESS_TERMCAP_md=$(tput bold; tput setaf 3); # Highlight section titles in man pages
