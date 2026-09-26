@@ -32,7 +32,8 @@ setopt interactivecomments
 # PATH and other exports
 export JAVA_HOME="/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.332.b09-2.el8_6.x86_64/jre"
 export GROOVY_HOME="/opt/groovy-4.0.0"
-export PATH="$HOME/.local/bin:$HOME/vgithub/vdevtools/bin:$GROOVY_HOME/bin:$PATH"
+export BREW_PYTHON="/Users/kris/Library/Python/3.9/bin"
+export PATH="$HOME/.local/bin:$HOME/vgithub/vdevtools/bin:$GROOVY_HOME/bin:$BREW_PYTHON:$PATH"
 export LESS_TERMCAP_md=$(tput bold; tput setaf 3); # Highlight section titles in man pages
 export MANPATH="/opt/local/share/man:$MANPATH"
 export MANPAGER="less -X"; # Don't clear the screen after quitting `man`
@@ -52,3 +53,10 @@ setopt INC_APPEND_HISTORY
 setopt APPEND_HISTORY
 setopt SHARE_HISTORY
 
+
+# Claude CLI Configuration (Jamf)
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+export NODE_EXTRA_CA_CERTS="/var/voleon/Voleon_Cato_CA.pem"
+export SSL_CERT_FILE="/var/voleon/Voleon_Cato_CA.pem"

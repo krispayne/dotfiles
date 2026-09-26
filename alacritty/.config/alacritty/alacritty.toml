@@ -4,6 +4,7 @@ import = ["~/.config/alacritty/city-lights.toml"]
 [env]
 WINIT_X11_SCALE_FACTOR = ".81"
 LANGUAGE = "en_US"
+TERM = "xterm-256color"
 
 [window]
 opacity = 0.875
@@ -28,3 +29,8 @@ style = {shape = "Block", blinking = "Always"}
 hyperlinks = false
 regex = "(https://|http://)"
 command = "open"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
